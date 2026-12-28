@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>METAL VAULT | خزانه موسیقی متال</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-metal">METAL VAULT</span>
+        <span class="logo-fa">خزانه متال</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#home">خانه</a>
+        <a href="#bands">معرفی بندها</a>
+        <a href="#tracks">آهنگ‌ها</a>
+        <a href="#about">درباره</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <p class="hero-badge">HEAVY METAL ARCHIVE</p>
+        <h1 class="hero-title">
+          <span class="logo-metal big">METAL VAULT</span>
+        </h1>
+        <p class="hero-desc">
+          جایی برای معرفی سنگین‌ترین بندهای متال، نقد آلبوم‌ها و شنیدن آهنگ‌های خاص.
+          اینجا خزانه‌ی موسیقی متال ماست.
+        </p>
+        <div class="hero-actions">
+          <a href="#bands" class="btn btn-primary">شروع کاوش در بندها</a>
+          <a href="#tracks" class="btn btn-outline">آهنگ‌های پیشنهادی</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="bands" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">مقالات و معرفی بندها</h2>
+          <p class="section-sub">نوشته‌های فارسی درباره بندها، آلبوم‌ها و تاریخ متال</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <span class="card-tag">معرفی بند</span>
+            <h3 class="card-title">اولین مقاله‌ات اینجا قرار می‌گیرد</h3>
+            <p class="card-text">
+              به‌زودی این بخش پر می‌شود از معرفی بندهای موردعلاقه‌ات، نقد آلبوم‌ها و جزئیات ریف‌ها و درام‌ها.
+            </p>
+            <span class="card-meta">به‌زودی...</span>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">نقد آلبوم</span>
+            <h3 class="card-title">آلبوم‌های خفن متال</h3>
+            <p class="card-text">
+              بررسی آلبوم‌های کلاسیک و مدرن متال؛ از ترش متال تا دث و پراگرسیو.
+            </p>
+            <span class="card-meta">به‌زودی...</span>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">پلی‌لیست</span>
+            <h3 class="card-title">آهنگ‌های برگزیده</h3>
+            <p class="card-text">
+              لیست آهنگ‌هایی که گوش‌دادنشون حال آدم رو سنگین و خوب می‌کنه.
+            </p>
+            <span class="card-meta">به‌زودی...</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">خزانه آهنگ‌ها</h2>
+          <p class="section-sub">پخش‌کننده و لینک آهنگ‌ها در مراحل بعدی اضافه می‌شود</p>
+        </div>
+        <div class="vault-box">
+          <p>🎸 به‌زودی اینجا آهنگ‌ها و پلیرهای موسیقی قرار می‌گیرند.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-box">
+        <h2 class="section-title">درباره Metal Vault</h2>
+        <p>
+          این وب‌سایت یک آرشیو شخصی و مستقل برای علاقه‌مندان به موسیقی متال است؛
+          بدون تبلیغات، با تمرکز روی نوشته‌های فارسی، معرفی بندها و آهنگ‌های خاص.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© METAL VAULT — ساخته‌شده با عشق به متال 🤘</p>
+    </div>
+  </footer>
+
+</body>
+</html>
