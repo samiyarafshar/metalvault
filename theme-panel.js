@@ -1,5 +1,5 @@
 (function(){
-  const defaultTheme = {
+  var defaultTheme = {
     bodyFont: "'Vazirmatn', Tahoma, sans-serif",
     headingFont: "'Vazirmatn', Tahoma, sans-serif",
     bg: "#09090b",
@@ -10,7 +10,7 @@
     border: "#27272f"
   };
 
-  const fonts = [
+  var fonts = [
     ["وزیرمتن", "'Vazirmatn', Tahoma, sans-serif"],
     ["استعداد", "'Estedad', Tahoma, sans-serif"],
     ["دانا", "'Dana', Tahoma, sans-serif"],
@@ -18,10 +18,12 @@
     ["سریف", "Georgia, serif"]
   ];
 
-  let theme = Object.assign({}, defaultTheme, JSON.parse(localStorage.getItem("mv_theme") || "{}"));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("mv_theme") || "{}"); } catch(e){}
+  var theme = Object.assign({}, defaultTheme, saved);
 
   function applyTheme() {
-    const r = document.documentElement.style;
+    var r = document.documentElement.style;
     r.setProperty("--font-body", theme.bodyFont);
     r.setProperty("--font-heading", theme.headingFont);
     r.setProperty("--bg", theme.bg);
@@ -34,125 +36,87 @@
   }
   applyTheme();
 
-  const panel = document.createElement("div");
+  var panel = document.createElement("div");
   panel.id = "mv-theme-panel";
-  panel.innerHTML = 
-    <style>
-      #mv-theme-panel {
-        position: fixed; top: 80px; left: 12px; width: 250px;
-        background: #17171d; color: #eee; border: 1px solid #333;
-        border-radius: 12px; padding: 14px; z-index: 99999;
-        font-family: Tahoma, sans-serif; font-size: 13px;
-        box-shadow: 0 8px 30px rgba(0,0,0,.5); direction: rtl;
-      }
-      #mv-theme-panel h3 { margin: 0 0 10px; font-size: 15px; color: #fff; }
-      #mv-theme-panel label { display: block; margin: 8px 0 3px; color: #bbb; }
-      #mv-theme-panel select, #mv-theme-panel input[type=color] {
-        width: 100%; padding: 5px; border-radius: 6px; border: 1px solid #444;
-        background: #222; color: #eee;
-      }
-      #mv-theme-panel .row { display: flex; gap: 8px; align-items: center; }
-      #mv-theme-panel .row input { flex: 1; height: 30px; }
-      #mv-theme-panel button {
-        width: 100%; margin-top: 10px; padding: 8px; border: none;
-        border-radius: 6px; cursor: pointer; font-weight: bold;
-      }
-      #mv-save { background: #d90429; color: #fff; }
-      #mv-reset { background: #333; color: #ddd; }
-      #mv-toggle {
-        position: fixed; top: 80px; left: 12px; z-index: 99998;
-        background: #d90429; color: #fff; border: none; border-radius: 8px;
-        padding: 8px 12px; cursor: pointer; font-weight: bold;
-        display: none;
-      }
-    </style>
-    <h3>🎨 تنظیم ظاهر</h3>
-    <label>فونت متن</label>
-    <select id="mv-body-font"></select>
-    <label>فونت تیترها</label>
-    <select id="mv-heading-font"></select>
-    <label>پس‌زمینه</label>
-    <div class="row"><input type="color" id="mv-bg"><input type="text" id="mv-bg-text"></div>
-    <label>کارت‌ها</label>
-    <div class="row"><input type="color" id="mv-card"><input type="text" id="mv-card-text"></div>
-    <label>رنگ اصلی (اکسنت)</label>
-    <div class="row"><input type="color" id="mv-accent"><input type="text" id="mv-accent-text"></div>
-    <label>متن اصلی</label>
-    <div class="row"><input type="color" id="mv-text"><input type="text" id="mv-text-text"></div>
-    <label>متن کم‌رنگ</label>
-    <div class="row"><input type="color" id="mv-muted"><input type="text" id="mv-muted-text"></div>
-    <button id="mv-save">ذخیره نهایی (کپی CSS)</button>
-    <button id="mv-reset">بازگشت به پیش‌فرض</button>
-    <button id="mv-close" style="background:#444;color:#ccc;">بستن پنل</button>
-  ;
-  document.body.appendChild(panel);
+  panel.style.cssText = "position:fixed;top:80px;left:12px;width:250px;background:#17171d;color:#eee;border:1px solid #333;border-radius:12px;padding:14px;z-index:99999;font-family:Tahoma,sans-serif;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.5);direction:rtl;";
 
-  const toggle = document.createElement("button");
-  toggle.id = "mv-toggle";
-  toggle.textContent = "🎨";
-  document.body.appendChild(toggle);
-  function fillSelect(sel, current) {
-fonts.forEach(([name, val]) => {
-      const o = document.createElement("option");
-      o.value = val; o.textContent = name;
-      if (val === current) o.selected = true;
-      sel.appendChild(o);
-    });
+  var title = document.createElement("h3");
+  title.textContent = "تنظیم ظاهر";
+  title.style.cssText = "margin:0 0 10px;font-size:15px;color:#fff;";
+  panel.appendChild(title);
+
+  function addLabel(text) {
+    var l = document.createElement("label");
+    l.textContent = text;
+    l.style.cssText = "display:block;margin:8px 0 3px;color:#bbb;";
+    panel.appendChild(l);
   }
-  const bodySel = panel.querySelector("#mv-body-font");
-  const headSel = panel.querySelector("#mv-heading-font");
-  fillSelect(bodySel, theme.bodyFont);
-  fillSelect(headSel, theme.headingFont);
 
-  function bindColor(pickerId, textId, key) {
-    const picker = panel.querySelector(pickerId);
-    const text = panel.querySelector(textId);
-    picker.value = theme[key];
-    text.value = theme[key];
-    picker.addEventListener("input", () => {
-      theme[key] = picker.value; text.value = picker.value; applyTheme();
+  function addFontSelect(key) {
+    var s = document.createElement("select");
+    s.style.cssText = "width:100%;padding:5px;border-radius:6px;border:1px solid #444;background:#222;color:#eee;";
+    fonts.forEach(function(f){
+      var o = document.createElement("option");
+      o.value = f[1]; o.textContent = f[0];
+      if (f[1] === theme[key]) o.selected = true;
+      s.appendChild(o);
     });
-    text.addEventListener("change", () => {
-      if (/^#[0-9a-fA-F]{6}$/.test(text.value)) {
-        theme[key] = text.value; picker.value = text.value; applyTheme();
-      }
-    });
+    s.addEventListener("change", function(){ theme[key] = s.value; applyTheme(); });
+    panel.appendChild(s);
   }
-  bindColor("#mv-bg", "#mv-bg-text", "bg");
-  bindColor("#mv-card", "#mv-card-text", "card");
-  bindColor("#mv-accent", "#mv-accent-text", "accent");
-  bindColor("#mv-text", "#mv-text-text", "text");
-  bindColor("#mv-muted", "#mv-muted-text", "muted");
 
-  bodySel.addEventListener("change", () => { theme.bodyFont = bodySel.value; applyTheme(); });
-  headSel.addEventListener("change", () => { theme.headingFont = headSel.value; applyTheme(); });
+  function addColor(key) {
+    var input = document.createElement("input");
+    input.type = "color";
+    input.value = theme[key];
+    input.style.cssText = "width:100%;height:30px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#222;";
+    input.addEventListener("input", function(){ theme[key] = input.value; applyTheme(); });
+    panel.appendChild(input);
+  }
 
-  panel.querySelector("#mv-save").addEventListener("click", () => {
-    const css = :root{
-  --font-body: ${theme.bodyFont};
-  --font-heading: ${theme.headingFont};
-  --bg: ${theme.bg};
-  --card: ${theme.card};
-  --text: ${theme.text};
-  --muted: ${theme.muted};
-  --accent: ${theme.accent};
-  --border: ${theme.border};
-};
-    navigator.clipboard.writeText(css).then(() => alert("CSS کپی شد! تو فایل style.css جایگزین کن."));
+  addLabel("فونت متن"); addFontSelect("bodyFont");
+  addLabel("فونت تیترها"); addFontSelect("headingFont");
+  addLabel("پس‌زمینه"); addColor("bg");
+  addLabel("کارت‌ها"); addColor("card");
+  addLabel("رنگ اصلی"); addColor("accent");
+  addLabel("متن اصلی"); addColor("text");
+  addLabel("متن کم‌رنگ"); addColor("muted");
+
+  var saveBtn = document.createElement("button");
+  saveBtn.textContent = "ذخیره نهایی (کپی CSS)";
+  saveBtn.style.cssText = "width:100%;margin-top:10px;padding:8px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;background:#d90429;color:#fff;";
+  saveBtn.addEventListener("click", function(){
+    var css = ":root{--font-body:"+theme.bodyFont+";--font-heading:"+theme.headingFont+";--bg:"+theme.bg+";--card:"+theme.card+";--text:"+theme.text+";--muted:"+theme.muted+";--accent:"+theme.accent+";--border:"+theme.border+";}";
+    if (navigator.clipboard) navigator.clipboard.writeText(css).then(function(){ alert("CSS کپی شد! تو style.css جایگزین کن."); });
+    else alert(css);
   });
-
-  panel.querySelector("#mv-reset").addEventListener("click", () => {
-    theme = Object.assign({}, defaultTheme);
-    localStorage.setItem("mv_theme", JSON.stringify(theme));
+  panel.appendChild(saveBtn);
+  var resetBtn = document.createElement("button");
+  resetBtn.textContent = "بازگشت به پیش‌فرض";
+  resetBtn.style.cssText = "width:100%;margin-top:8px;padding:8px;border:none;border-radius:6px;cursor:pointer;background:#333;color:#ddd;";
+  resetBtn.addEventListener("click", function(){
+    localStorage.removeItem("mv_theme");
     location.reload();
   });
+  panel.appendChild(resetBtn);
 
-  panel.querySelector("#mv-close").addEventListener("click", () => {
+  var closeBtn = document.createElement("button");
+  closeBtn.textContent = "بستن پنل";
+  closeBtn.style.cssText = "width:100%;margin-top:8px;padding:8px;border:none;border-radius:6px;cursor:pointer;background:#444;color:#ccc;";
+  closeBtn.addEventListener("click", function(){
     panel.style.display = "none";
     toggle.style.display = "block";
   });
-  toggle.addEventListener("click", () => {
+  panel.appendChild(closeBtn);
+
+  document.body.appendChild(panel);
+
+  var toggle = document.createElement("button");
+  toggle.textContent = "🎨";
+  toggle.style.cssText = "position:fixed;top:80px;left:12px;z-index:99998;background:#d90429;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:bold;display:none;";
+  toggle.addEventListener("click", function(){
     panel.style.display = "block";
     toggle.style.display = "none";
   });
+  document.body.appendChild(toggle);
 })();
