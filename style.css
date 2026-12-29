@@ -7,7 +7,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--
 .navbar{position:sticky;top:0;background:rgba(12,12,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:100}
 .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
 .logo{text-decoration:none;color:#fff}
-.logo-metal{font-size:1.7rem;font-weight:bold;letter-spacing:2px;text-shadow:0 0 12px rgba(217,4,41,.6);display:block}
+.logo-metal{font-family:'Rubik Wet Paint',cursive;font-size:1.7rem;letter-spacing:2px;text-shadow:0 0 12px rgba(217,4,41,.7);display:block;color:#fff}
 .logo-fa{font-size:.75rem;color:var(--accent)}
 .nav-links{display:flex;gap:20px}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem}
