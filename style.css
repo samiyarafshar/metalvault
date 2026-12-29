@@ -1,4 +1,5 @@
 @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap');
 :root{--font-body:'Vazirmatn', Tahoma, sans-serif;--font-heading:'Vazirmatn', Tahoma, sans-serif;--bg:#09090b;--card:#5a3030;--text:#f9d0ae;--muted:#748b50;--accent:#04d3d7;--border:#27272f;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh}
