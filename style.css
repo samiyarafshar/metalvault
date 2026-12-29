@@ -14,7 +14,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--
 .nav-links a:hover{color:#fff}
 .hero{padding:90px 0 70px;text-align:center;border-bottom:1px solid var(--border)}
 .hero-badge{display:inline-block;font-size:.8rem;letter-spacing:3px;color:var(--accent);border:1px solid var(--accent);padding:4px 12px;border-radius:999px;margin-bottom:20px}
-.logo-metal.big{font-family:'Rubik Wet Paint',cursive;font-size:clamp(2.5rem,7vw,5rem);margin-bottom:18px;letter-spacing:2px;color:#fff;text-shadow:0 0 18px rgba(217,4,41,.9)}
+.logo-metal.big{font-family:'Rubik Wet Paint',cursive;font-size:clamp(2.2rem,6vw,4.5rem);margin-bottom:18px;letter-spacing:2px;color:#fff;text-shadow:0 0 15px rgba(217,4,41,.8);font-weight:400}
 .hero-desc{max-width:640px;margin:0 auto 30px;color:var(--muted)}
 .hero-actions{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
 .btn{display:inline-block;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold}
