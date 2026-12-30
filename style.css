@@ -38,15 +38,14 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--
 .guitar-bg {
   position: fixed;
   top: 10%;
-  left: -0px;
-  width: 220px;
-  height: 380px;
+  left: 10px;
+  width: 100px;
+  height: 460px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 520'%3E%3Crect x='12' y='150' width='14' height='280' fill='%23111'/%3E%3Crect x='16' y='150' width='2' height='280' fill='%23ccc'/%3E%3Crect x='10' y='160' width='18' height='3' fill='%23aaa'/%3E%3Crect x='10' y='190' width='18' height='3' fill='%23aaa'/%3E%3Crect x='10' y='220' width='18' height='3' fill='%23aaa'/%3E%3Crect x='10' y='250' width='18' height='3' fill='%23aaa'/%3E%3Crect x='10' y='280' width='18' height='3' fill='%23aaa'/%3E%3Crect x='10' y='310' width='18' height='3' fill='%23aaa'/%3E%3Crect x='10' y='340' width='18' height='3' fill='%23aaa'/%3E%3Crect x='10' y='370' width='18' height='3' fill='%23aaa'/%3E%3Crect x='5' y='70' width='28' height='80' fill='%23111'/%3E%3Ccircle cx='10' cy='80' r='4' fill='%23aaa'/%3E%3Ccircle cx='10' cy='100' r='4' fill='%23aaa'/%3E%3Ccircle cx='10' cy='120' r='4' fill='%23aaa'/%3E%3Cpath d='M2 400 Q40 380 60 420 Q80 460 50 500 Q20 530 0 520 Z' fill='%23111'/%3E%3Cpath d='M10 420 Q50 410 55 450 Q60 490 25 500 Z' fill='%23ddd'/%3E%3Ccircle cx='40' cy='440' r='8' fill='%23222'/%3E%3Ccircle cx='52' cy='470' r='8' fill='%23222'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
   opacity: 0.35;
   z-index: 0;
-  background-color: red;
   pointer-events: none;
   user-select: none;
   filter: drop-shadow(0 0 12px rgba(217,4,41,.4));
